@@ -1,12 +1,29 @@
 :root {
   --bg: #f5f3ee;
   --surface: #ffffff;
+  --surface-hover: #faf9f6;
   --text: #1f2430;
   --muted: #9aa0ad;
   --border: #e6e3dc;
   --accent: #4f46e5;
   --accent-hover: #4338ca;
+  --accent-ring: rgba(79, 70, 229, 0.15);
   --danger: #b3261e;
+  --danger-bg: #fdf2f2;
+}
+
+[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1f2230;
+  --surface-hover: #262a39;
+  --text: #e7e9ee;
+  --muted: #8a8f9d;
+  --border: #2c3040;
+  --accent: #818cf8;
+  --accent-hover: #a5b0fb;
+  --accent-ring: rgba(129, 140, 248, 0.25);
+  --danger: #f87171;
+  --danger-bg: #3a1f22;
 }
 
 * {
@@ -21,13 +38,39 @@ body {
   margin: 3rem auto;
   padding: 0 1.25rem;
   line-height: 1.5;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
 }
 
 h1 {
   font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin: 0 0 1.5rem;
+  margin: 0;
+}
+
+.theme-toggle {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 #add-form {
@@ -50,7 +93,7 @@ h1 {
 #habit-input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 #add-form button {
@@ -93,7 +136,7 @@ h1 {
 }
 
 #habit-list li:hover {
-  background: #faf9f6;
+  background: var(--surface-hover);
 }
 
 #habit-list input[type="checkbox"] {
@@ -128,5 +171,5 @@ h1 {
 .remove-btn:hover {
   color: var(--danger);
   border-color: var(--danger);
-  background: #fdf2f2;
+  background: var(--danger-bg);
 }

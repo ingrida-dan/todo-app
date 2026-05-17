@@ -1,10 +1,12 @@
 const STORAGE_KEY = 'habits';
+const THEME_KEY = 'theme';
 
 let habits = loadHabits();
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('habit-input');
 const list = document.getElementById('habit-list');
+const themeToggle = document.getElementById('theme-toggle');
 
 // Read the saved habits array from localStorage, returning [] if none exist.
 function loadHabits() {
@@ -72,5 +74,28 @@ form.addEventListener('submit', (e) => {
   addHabit(name);
   input.value = '';
 });
+
+// Apply the given theme to the document and update the toggle button label.
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+}
+
+// Read the saved theme preference, falling back to the OS preference.
+function loadTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  if (saved === 'dark' || saved === 'light') return saved;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+// Flip between light and dark, persist the choice, and re-apply.
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+}
+
+themeToggle.addEventListener('click', toggleTheme);
+applyTheme(loadTheme());
 
 render();
